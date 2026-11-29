@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiblioInclui ERP</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+<script src='acessibilidade.js' defer></script>
+<script src='https://vlibras.gov.br/app/vlibras-plugin.js' defer></script>
+</head>
+<body>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="topo"><div class="limite barra">
+<a class="marca" href="#catalogo"><span aria-hidden="true">BI</span> BiblioInclui <small>ERP</small></a>
+<nav aria-label="Menu principal">
+<a href="#catalogo">Catálogo</a><a href="#pedidos">Solicitações</a><a href="#biblioteca">Biblioteca</a>
+</nav>
+</div></header>
+<div class="limite">
+<details class="acessibilidade">
+<summary>Ferramentas de acessibilidade</summary>
+<div class="acessibilidade-opcoes" id="ferramentas-acessibilidade">
+<label for="tamanho-texto">Tamanho do texto
+<select id="tamanho-texto"><option value="100">Padrão</option><option value="112">112%</option><option value="125">125%</option><option value="150">150%</option></select>
+</label>
+<label><input type="checkbox" id="alto-contraste" class="confirmacao"> Alto contraste</label>
+<label><input type="checkbox" id="espacamento-leitura" class="confirmacao"> Mais espaçamento</label>
+<button type="button" id="ouvir-conteudo" class="secundario">Ouvir conteúdo</button>
+<button type="button" id="parar-leitura" class="secundario" disabled>Parar leitura</button>
+<button type="button" id="restaurar-acessibilidade" class="secundario">Restaurar preferências</button>
+</div>
+<p>Para tradução automática em Libras, use o ícone flutuante do VLibras. <a href="https://www.vlibras.gov.br/app/">Sobre o VLibras</a></p>
+<p id="status-acessibilidade" class="acessibilidade-status" role="status"></p>
+</details>
+</div>
+<main id="principal" class="limite" tabindex="-1">
+<div id="mensagem" role="status" aria-live="polite"></div>
+<section id="catalogo" aria-labelledby="titulo-catalogo">
+<div class="hero">
+<p class="rotulo">BIBLIOTECA UNIVERSITÁRIA</p>
+<h1 id="titulo-catalogo" tabindex="-1">Acervo acessível</h1>
+<p>Encontre livros e capítulos. Solicite uma versão acessível para a sua próxima leitura.</p>
+<form id="busca" role="search">
+<label for="termo">Buscar no acervo</label>
+<div class="linha"><input id="termo" type="search" placeholder="Título, autor ou capítulo"><button>Buscar</button></div>
+</form>
+</div>
+<div class="cabecalho"><h2>Livros e capítulos</h2><p id="resultado" role="status"></p></div>
+<div id="livros" class="grade"></div>
+</section>
+<section id="pedidos" hidden aria-labelledby="titulo-pedidos">
+<h1 id="titulo-pedidos" tabindex="-1">Solicitações</h1>
+<div class="painel"><h2>Novo pedido</h2>
+<form id="form-pedido" class="formulario">
+<label>Livro ou capítulo <select name="material" required></select></label>
+<label>Data em que precisa da leitura <input name="prazo" type="date" required></label>
+<button>Enviar solicitação</button>
+</form></div>
+<h2>Pedidos registrados</h2><div id="lista-pedidos"></div>
+</section>
+<section id="biblioteca" hidden aria-labelledby="titulo-biblioteca">
+<h1 id="titulo-biblioteca" tabindex="-1">Área da biblioteca</h1>
+<div id="indicadores" class="indicadores"></div>
+<h2>Fila de atendimento</h2><div id="fila"></div>
+<div class="grade gestao">
+<div class="painel"><h2>Cadastrar livro</h2>
+<form id="form-livro" class="formulario">
+<label>Título <input name="titulo" required maxlength="120"></label>
+<label>Autor ou autora <input name="autor" required maxlength="120"></label>
+<label>Edição <input name="edicao" required maxlength="60"></label>
+<button>Salvar livro</button></form></div>
+<div class="painel"><h2>Cadastrar capítulo</h2>
+<form id="form-capitulo" class="formulario">
+<label>Livro <select name="livro" required></select></label>
+<label>Título do capítulo <input name="titulo" required maxlength="120"></label>
+<button>Salvar capítulo</button></form></div>
+<div class="painel"><h2>Adicionar material acessível</h2>
+<form id="form-versao" class="formulario">
+<label>Livro ou capítulo <select name="material" required></select></label>
+<label>Arquivo HTML (até 256 KB) <input name="arquivo" type="file" accept=".html,.htm" required></label>
+<button>Enviar para revisão</button></form>
+</div></div>
+<h2>Materiais para revisão</h2><div id="revisao"></div>
+</section>
+<section id="leitura" hidden aria-labelledby="titulo-leitura">
+<h1 id="titulo-leitura" tabindex="-1">Leitura acessível</h1>
+<div id="conteudo-leitura"></div>
+<p><a href="#catalogo">Voltar ao catálogo</a></p>
+</section>
+<noscript>Ative o JavaScript para usar o catálogo e registrar pedidos.</noscript>
+</main>
+<footer><div class="limite">BiblioInclui ERP <span>Protótipo com dados salvos neste navegador.</span></div></footer>
+</body></html>
+
