@@ -99,8 +99,8 @@ function acoesMaterial(id, titulo) {
   const acoes = elemento('div', '', 'acoes');
   const versao = versaoDisponivel(id);
   if (versao) {
-    const abrir = link('Ler HTML', '#leitura/' + versao.id, 'botao secundario');
-    abrir.setAttribute('aria-label', 'Ler em HTML: ' + titulo);
+    const abrir = link('Ler', '#leitura/' + versao.id, 'botao secundario');
+    abrir.setAttribute('aria-label', 'Ler: ' + titulo);
     acoes.append(abrir);
   }
   const pedir = botao('Solicitar', () => solicitar(id), 'secundario');
@@ -124,14 +124,14 @@ function renderCatalogo() {
     const card = elemento('article', '', 'livro');
     const status = versaoDisponivel(livro.id);
     card.append(elemento('h3', livro.titulo), elemento('p', livro.autor + ' · ' + livro.edicao, 'meta'),
-      elemento('div', status ? 'Livro disponível em HTML' : 'Livro sob solicitação', status ? 'selo disponivel' : 'selo'),
+      elemento('div', status ? 'Livro disponível' : 'Livro sob solicitação', status ? 'selo disponivel' : 'selo'),
       acoesMaterial(livro.id, livro.titulo));
     const itens = elemento('ul');
     for (const capitulo of capitulos) {
       const item = elemento('li');
       const disponivel = versaoDisponivel(capitulo.id);
       item.append(elemento('strong', capitulo.titulo),
-        elemento('span', disponivel ? 'Capítulo disponível em HTML' : 'Capítulo sob solicitação', disponivel ? 'selo disponivel' : 'selo'),
+        elemento('span', disponivel ? 'Capítulo disponível' : 'Capítulo sob solicitação', disponivel ? 'selo disponivel' : 'selo'),
         acoesMaterial(capitulo.id, capitulo.titulo));
       itens.append(item);
     }
